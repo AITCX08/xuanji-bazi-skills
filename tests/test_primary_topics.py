@@ -55,6 +55,24 @@ def test_relationship_preserves_gender_stars_layers_and_existing_relationship_ga
     assert "只有配偶星显，不得断确定关系" in text
 
 
+def test_relationship_reversal_actions_require_mutually_exclusive_evidence_paths() -> None:
+    text = read("bazi-relationship")
+
+    # A rescued spouse star keeps an existing relationship reversible even when
+    # the spouse palace is disturbed, so breakup must remain ineligible.
+    assert (
+        "已有关系链 + 夫妻宫受扰 + 配偶星得救："
+        "只允许异地、争执或暂停联系；不得断分手、分居。"
+    ) in text
+
+    # Breakup/separation requires both an injured spouse star and a direct
+    # destructive hit to the spouse palace; palace disturbance alone is not enough.
+    assert (
+        "已有关系链 + 配偶星受损 + 夫妻宫直接冲破："
+        "才允许分手或分居。"
+    ) in text
+
+
 def test_career_preserves_structure_person_arbitration_and_concrete_actions() -> None:
     text = read("bazi-career")
 
