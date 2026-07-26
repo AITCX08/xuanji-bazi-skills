@@ -1,6 +1,5 @@
 from pathlib import Path
 
-
 SKILL_ROOT = Path(__file__).resolve().parents[1] / "skills"
 
 
@@ -93,4 +92,3 @@ def test_health_skill_is_observational_and_never_diagnostic() -> None:
     assert "传统命理" in text
     assert "医疗专业意见" in text
     assert "不得断言具体疾病" in text
-
