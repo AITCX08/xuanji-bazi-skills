@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "xuanji-bazi-skills"
+version = "0.1.0"
+description = "面向 Agent 的多层传统八字分析 Skills 与主题路由"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "XuanJi Contributors" }]
+keywords = ["agent", "skills", "bazi", "chinese", "prompt-routing"]
+dependencies = [
+  "PyYAML>=6,<7",
+  "typer>=0.12,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "build>=1.2,<2",
+  "pytest>=8,<9",
+  "pytest-cov>=5,<8",
+  "ruff>=0.9,<1",
+]
+
+[project.scripts]
+xuanji-bazi = "xuanji_bazi.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/AITCX08/xuanji-bazi-skills"
+Repository = "https://github.com/AITCX08/xuanji-bazi-skills"
+Issues = "https://github.com/AITCX08/xuanji-bazi-skills/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/xuanji_bazi"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"skills" = "xuanji_bazi/skill_data"
+"adapters" = "xuanji_bazi/adapter_data"
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["RUF001"]
