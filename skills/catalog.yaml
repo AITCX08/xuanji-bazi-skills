@@ -1,0 +1,91 @@
+version: 0.1.0
+skills:
+  - name: xuanji-bazi
+    layer: router
+    path: xuanji-bazi/SKILL.md
+    description: 路由用户问题至所需的八字分析 Skill 层。
+    dependencies: []
+  - name: bazi-base
+    layer: foundation
+    path: bazi-base/SKILL.md
+    description: 核验资料并建立原局、旺衰、格局与用忌基础分析。
+    dependencies:
+      - xuanji-bazi
+  - name: bazi-evidence
+    layer: shared
+    path: bazi-evidence/SKILL.md
+    description: 以人物、宫位、十神与事件动作证据卡裁决取象。
+    dependencies:
+      - xuanji-bazi
+      - bazi-base
+  - name: bazi-timing
+    layer: shared
+    path: bazi-timing/SKILL.md
+    description: 以大运、流年和事件链裁决应期。
+    dependencies:
+      - xuanji-bazi
+      - bazi-base
+      - bazi-evidence
+  - name: bazi-relationship
+    layer: topic
+    path: bazi-relationship/SKILL.md
+    description: 分析亲密关系、婚恋人物锁定与应期。
+    dependencies:
+      - xuanji-bazi
+      - bazi-evidence
+  - name: bazi-career
+    layer: topic
+    path: bazi-career/SKILL.md
+    description: 分析事业、组织关系、职位和工作变动。
+    dependencies:
+      - xuanji-bazi
+      - bazi-evidence
+  - name: bazi-wealth
+    layer: topic
+    path: bazi-wealth/SKILL.md
+    description: 分析财富获取、守财和财务事件链。
+    dependencies:
+      - xuanji-bazi
+      - bazi-evidence
+  - name: bazi-family
+    layer: topic
+    path: bazi-family/SKILL.md
+    description: 分析父母、原生家庭和家族事务。
+    dependencies:
+      - xuanji-bazi
+      - bazi-evidence
+  - name: bazi-children
+    layer: topic
+    path: bazi-children/SKILL.md
+    description: 分析子女、下属或学生的身份裁决与应期。
+    dependencies:
+      - xuanji-bazi
+      - bazi-evidence
+  - name: bazi-education
+    layer: topic
+    path: bazi-education/SKILL.md
+    description: 分析学习、考试、资格与导师关系。
+    dependencies:
+      - xuanji-bazi
+      - bazi-evidence
+  - name: bazi-residence
+    layer: topic
+    path: bazi-residence/SKILL.md
+    description: 分析居住、迁移、租住、购置和家庭空间变动。
+    dependencies:
+      - xuanji-bazi
+      - bazi-evidence
+  - name: bazi-social
+    layer: topic
+    path: bazi-social/SKILL.md
+    description: 分析朋友、同事、竞争与合作网络。
+    dependencies:
+      - xuanji-bazi
+      - bazi-evidence
+  - name: bazi-health
+    layer: topic
+    path: bazi-health/SKILL.md
+    description: 以低确定性边界分析身体偏性与生活习惯风险。
+    dependencies:
+      - xuanji-bazi
+      - bazi-evidence
