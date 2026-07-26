@@ -20,11 +20,13 @@ description: Use when a user provides a 八字命盘、四柱或排盘截图，�
 
 1. 始终加载 `xuanji-bazi`。
 2. `mode=initial` 或没有可复用的 `analysis_snapshot` 时，加载 `bazi-base`。
-3. 主题不是 `overall` 时，加载 `bazi-evidence`。
-4. `mode=timing` 或 `mode=calibration` 时，加载 `bazi-timing`。
+3. `mode=timing` 或 `mode=calibration` 时，**无论主题是否为 `overall`，先加载 `bazi-evidence`，再加载 `bazi-timing`**。
+4. 其余模式中，主题不是 `overall` 时，加载 `bazi-evidence`。
 5. 主题不是 `overall` 时，最后加载对应主题 Skill。
 
 固定顺序为：`xuanji-bazi → bazi-base（按需）→ bazi-evidence（按需）→ bazi-timing（按需）→ 主题 Skill（按需）`。
+
+因此，所有应期或校准请求都必须满足：`bazi-evidence` 位于 `bazi-timing` 之前；即使用户只问整体应期（`topic=overall`），也不得跳过证据层。
 
 | topic | 主题 Skill |
 |---|---|
@@ -60,4 +62,3 @@ description: Use when a user provides a 八字命盘、四柱或排盘截图，�
 - 不把命理解读当作医疗诊断、法律意见或投资建议。
 - 不用确定语气断言死亡、重病、犯罪、灾祸或投资收益，不制造恐惧，不虚构超过证据精度的具体事件。
 - 每项重要结论都给出支持证据、反向证据、裁决理由、成立条件、置信度和可核验方式。
-

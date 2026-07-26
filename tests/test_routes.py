@@ -25,6 +25,18 @@ from xuanji_bazi.router import resolve_route
             False,
             ["xuanji-bazi", "bazi-base", "bazi-evidence", "bazi-timing", "bazi-family"],
         ),
+        (
+            "overall",
+            "timing",
+            True,
+            ["xuanji-bazi", "bazi-evidence", "bazi-timing"],
+        ),
+        (
+            "overall",
+            "calibration",
+            True,
+            ["xuanji-bazi", "bazi-evidence", "bazi-timing"],
+        ),
     ],
 )
 def test_resolve_route(topic: str, mode: str, has_snapshot: bool, expected: list[str]) -> None:
