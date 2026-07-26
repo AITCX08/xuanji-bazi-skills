@@ -46,3 +46,62 @@ def test_resolve_route(topic: str, mode: str, has_snapshot: bool, expected: list
 def test_unknown_topic_is_rejected() -> None:
     with pytest.raises(ValueError, match="Unknown topic"):
         resolve_route("lottery", "static", True)
+
+
+@pytest.mark.parametrize(
+    ("user_request", "topic", "mode", "has_snapshot", "expected"),
+    [
+        (
+            "分析一下这个八字",
+            "overall",
+            "initial",
+            False,
+            ["xuanji-bazi", "bazi-base"],
+        ),
+        (
+            "我的财运模式怎么样",
+            "wealth",
+            "static",
+            True,
+            ["xuanji-bazi", "bazi-evidence", "bazi-wealth"],
+        ),
+        (
+            "2028年会不会破财",
+            "wealth",
+            "timing",
+            True,
+            ["xuanji-bazi", "bazi-evidence", "bazi-timing", "bazi-wealth"],
+        ),
+        (
+            "哪年确定恋爱关系",
+            "relationship",
+            "timing",
+            True,
+            ["xuanji-bazi", "bazi-evidence", "bazi-timing", "bazi-relationship"],
+        ),
+        (
+            "父亲哪几年变化最大",
+            "family",
+            "timing",
+            True,
+            ["xuanji-bazi", "bazi-evidence", "bazi-timing", "bazi-family"],
+        ),
+        (
+            "这个命局为什么身弱",
+            "overall",
+            "static",
+            True,
+            ["xuanji-bazi"],
+        ),
+    ],
+)
+def test_golden_normalized_routes(
+    user_request: str,
+    topic: str,
+    mode: str,
+    has_snapshot: bool,
+    expected: list[str],
+) -> None:
+    """Natural-language requests document the root Skill's semantic classification."""
+    assert user_request
+    assert resolve_route(topic, mode, has_snapshot) == expected
