@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vendor-neutral Bazi chart input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "gender",
+    "pillars"
+  ],
+  "properties": {
+    "gender": {
+      "type": "string",
+      "enum": [
+        "male",
+        "female"
+      ],
+      "description": "Canonical value used by the traditional relationship rules."
+    },
+    "birth_data": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "calendar": {
+          "type": "string",
+          "enum": [
+            "gregorian",
+            "lunar"
+          ]
+        },
+        "date": {
+          "type": "string"
+        },
+        "is_leap_month": {
+          "type": "boolean"
+        },
+        "time": {
+          "type": "string"
+        },
+        "time_accuracy_minutes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "location": {
+          "type": "string"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "daylight_saving_time": {
+          "type": "boolean"
+        },
+        "true_solar_time_used": {
+          "type": "boolean"
+        },
+        "year_boundary": {
+          "type": "string"
+        },
+        "month_boundary": {
+          "type": "string"
+        },
+        "zi_hour_rule": {
+          "type": "string"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "structured",
+            "text",
+            "screenshot"
+          ]
+        },
+        "provider": {
+          "type": "string"
+        },
+        "confirmed_by_user": {
+          "type": "boolean"
+        }
+      }
+    },
+    "pillars": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "year",
+        "month",
+        "day",
+        "hour"
+      ],
+      "properties": {
+        "year": {
+          "$ref": "#/$defs/pillar"
+        },
+        "month": {
+          "$ref": "#/$defs/pillar"
+        },
+        "day": {
+          "$ref": "#/$defs/pillar"
+        },
+        "hour": {
+          "$ref": "#/$defs/pillar"
+        }
+      }
+    },
+    "hidden_stems": {
+      "$ref": "#/$defs/pillar_string_arrays"
+    },
+    "ten_gods": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "year": {
+          "$ref": "#/$defs/ten_god_pillar"
+        },
+        "month": {
+          "$ref": "#/$defs/ten_god_pillar"
+        },
+        "day": {
+          "$ref": "#/$defs/ten_god_pillar"
+        },
+        "hour": {
+          "$ref": "#/$defs/ten_god_pillar"
+        }
+      }
+    },
+    "month_command": {
+      "type": "string",
+      "minLength": 1
+    },
+    "luck_start": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "direction": {
+          "type": "string",
+          "enum": [
+            "forward",
+            "reverse"
+          ]
+        },
+        "age_years": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "age_months": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 11
+        },
+        "age_days": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 30
+        },
+        "first_dayun_start_year": {
+          "type": "integer"
+        },
+        "raw_text": {
+          "type": "string"
+        }
+      }
+    },
+    "dayun": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/dayun_item"
+      }
+    }
+  },
+  "$defs": {
+    "pillar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stem",
+        "branch"
+      ],
+      "properties": {
+        "stem": {
+          "type": "string",
+          "minLength": 1
+        },
+        "branch": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "pillar_string_arrays": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "year": {
+          "$ref": "#/$defs/non_empty_string_array"
+        },
+        "month": {
+          "$ref": "#/$defs/non_empty_string_array"
+        },
+        "day": {
+          "$ref": "#/$defs/non_empty_string_array"
+        },
+        "hour": {
+          "$ref": "#/$defs/non_empty_string_array"
+        }
+      }
+    },
+    "non_empty_string_array": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "ten_god_pillar": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stem": {
+          "type": "string"
+        },
+        "hidden_stems": {
+          "$ref": "#/$defs/non_empty_string_array"
+        }
+      }
+    },
+    "dayun_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stem",
+        "branch"
+      ],
+      "properties": {
+        "stem": {
+          "type": "string",
+          "minLength": 1
+        },
+        "branch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start_age": {
+          "type": "number",
+          "minimum": 0
+        },
+        "end_age": {
+          "type": "number",
+          "minimum": 0
+        },
+        "start_year": {
+          "type": "integer"
+        },
+        "end_year": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}
+
