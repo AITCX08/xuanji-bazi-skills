@@ -11,7 +11,6 @@
     "useful_gods",
     "key_relations",
     "current_dayun",
-    "confidence",
     "unresolved"
   ],
   "properties": {
@@ -175,8 +174,7 @@
           "additionalProperties": false,
           "required": [
             "pillar",
-            "effect",
-            "confidence"
+            "effect"
           ],
           "properties": {
             "pillar": {
@@ -200,44 +198,10 @@
             "effect": {
               "type": "string",
               "minLength": 1
-            },
-            "confidence": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 100
             }
           }
         }
       ]
-    },
-    "confidence": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "score",
-        "band",
-        "basis"
-      ],
-      "properties": {
-        "score": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 100
-        },
-        "band": {
-          "type": "string",
-          "enum": [
-            "high",
-            "medium_high",
-            "medium_low",
-            "insufficient"
-          ]
-        },
-        "basis": {
-          "type": "string",
-          "minLength": 1
-        }
-      }
     },
     "unresolved": {
       "type": "array",
@@ -299,4 +263,3 @@
     }
   }
 }
-

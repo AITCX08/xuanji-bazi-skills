@@ -13,7 +13,7 @@ def test_evidence_skill_requires_every_shared_reference_and_routes_by_mode() -> 
     for reference in (
         "references/person-lock.md",
         "references/event-actions.md",
-        "references/confidence.md",
+        "references/evidence-contract.md",
     ):
         assert reference in text
 
@@ -47,7 +47,7 @@ def test_person_lock_preserves_dual_lock_scores_and_identity_arbitration() -> No
     assert "低于6分" in text
     assert "不得点名" in text
     assert "不得进入12—20个强应期年份" in text
-    assert "不得超过69%" in text
+    assert "主应人物降为条件性次应" in text
     assert "评分不得绕过双锁硬门槛" in text
 
 
@@ -79,8 +79,8 @@ def test_event_actions_preserve_unique_event_thresholds_and_closed_verbs() -> No
     assert "条件性次应必须写出唯一且可核验的切换前提" in text
 
 
-def test_confidence_requires_evidence_card_counterevidence_and_safety_boundaries() -> None:
-    text = read("references/confidence.md")
+def test_evidence_contract_requires_counterevidence_and_safety_boundaries() -> None:
+    text = read("references/evidence-contract.md")
 
     for marker in (
         "结论",
@@ -89,16 +89,12 @@ def test_confidence_requires_evidence_card_counterevidence_and_safety_boundaries
         "反向证据",
         "裁决理由",
         "成立条件",
-        "置信度",
         "验证方式",
         "证伪标准",
         "原局结构证据 > 岁运应期证据 > 象法旁证 > 神煞点缀",
-        "85%—95%",
-        "70%—84%",
-        "55%—69%",
-        "低于55%",
-        "主观证据权重",
-        "不是统计学概率",
+        "证据边界规则",
+        "不输出百分比、概率等级或分数",
+        "待补信息",
     ):
         assert marker in text
 
@@ -111,3 +107,43 @@ def test_confidence_requires_evidence_card_counterevidence_and_safety_boundaries
         "死亡在任何情况下均不得作为命理事件结论",
     ):
         assert boundary in text
+
+
+def test_plain_language_verdict_precedes_technical_reasoning() -> None:
+    root_text = (
+        Path(__file__).resolve().parents[1] / "skills" / "xuanji-bazi" / "SKILL.md"
+    ).read_text(encoding="utf-8")
+    evidence_text = read("references/evidence-contract.md")
+
+    for marker in (
+        "传统命理师式表达",
+        "先下断语，后释命理",
+        "不包含命理专业术语",
+        "先给直白结论，后列命理依据",
+    ):
+        assert marker in root_text
+
+    for marker in (
+        "面向普通用户的断语顺序",
+        "直白断语",
+        "命理依据",
+        "不是 A，而是 B",
+    ):
+        assert marker in evidence_text
+
+
+def test_user_facing_skill_content_never_requires_confidence_output() -> None:
+    repo_root = Path(__file__).resolve().parents[1]
+    user_facing_markdown = [
+        *sorted((repo_root / "skills").rglob("*.md")),
+        *sorted((repo_root / "examples").glob("*.md")),
+        repo_root / "README.md",
+    ]
+
+    for path in user_facing_markdown:
+        text = path.read_text(encoding="utf-8")
+        assert "置信" not in text, path
+        assert "confidence" not in text.lower(), path
+
+    schema = (repo_root / "schemas" / "analysis-snapshot.schema.json").read_text(encoding="utf-8")
+    assert '"confidence"' not in schema
