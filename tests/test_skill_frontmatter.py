@@ -13,7 +13,7 @@ def parse_frontmatter(path: Path) -> dict:
 def test_all_skills_have_name_and_description() -> None:
     root = Path(__file__).resolve().parents[1] / "skills"
     paths = sorted(root.glob("*/SKILL.md"))
-    assert len(paths) == 13
+    assert len(paths) == 14
     for path in paths:
         metadata = parse_frontmatter(path)
         assert metadata["name"] == path.parent.name

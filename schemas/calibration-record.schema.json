@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AITCX08/xuanji-bazi-skills/schemas/calibration-record.schema.json",
+  "title": "八字回测记录",
+  "description": "保存盲断回测的最小记录；不得为迎合反馈倒改原局规则。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["time_window", "judgment", "user_verdict", "affected_assumptions", "recorded_at"],
+  "properties": {
+    "time_window": {"type": "string", "description": "回测所对应的已过时间窗口。"},
+    "judgment": {"type": "string", "description": "回测前给出的匿名化判断，不记录原始私密叙述。"},
+    "user_verdict": {"type": "string", "enum": ["符合", "不符合", "信息不足"]},
+    "affected_assumptions": {
+      "type": "array",
+      "items": {"type": "string", "enum": ["出生时刻", "起运规则", "旺衰判断", "事件链前提", "无"]},
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "recorded_at": {"type": "string", "format": "date-time"}
+  }
+}

@@ -89,3 +89,10 @@ skills:
     dependencies:
       - xuanji-bazi
       - bazi-evidence
+  - name: bazi-output
+    layer: presentation
+    path: bazi-output/SKILL.md
+    description: 面向普通用户交付八字结论，负责可选回测与白话优先表达。
+    dependencies:
+      - xuanji-bazi
+      - bazi-base

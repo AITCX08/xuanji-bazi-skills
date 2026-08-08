@@ -12,7 +12,7 @@ def test_catalog_lists_version_count_and_skills() -> None:
 
     assert result.exit_code == 0
     assert "0.1.0" in result.stdout
-    assert "13" in result.stdout
+    assert "14" in result.stdout
     assert "xuanji-bazi" in result.stdout
     assert "bazi-health" in result.stdout
 
@@ -41,7 +41,7 @@ def test_install_apply_writes_catalog_skills(tmp_path: Path) -> None:
 
     assert result.exit_code == 0
     assert "APPLIED" in result.stdout
-    assert "13" in result.stdout
+    assert "14" in result.stdout
     assert (target / "xuanji-bazi" / "SKILL.md").is_file()
     assert (target / "bazi-health" / "SKILL.md").is_file()
 
@@ -66,10 +66,10 @@ def test_doctor_reports_target_install_state_and_references(
 
     assert result.exit_code == 0
     assert "0.1.0" in result.stdout
-    assert "13" in result.stdout
+    assert "14" in result.stdout
     assert str(codex_home / "skills") in result.stdout
     assert "installed: 0" in result.stdout
-    assert "missing: 13" in result.stdout
+    assert "missing: 14" in result.stdout
     assert "broken references: 0" in result.stdout
 
 

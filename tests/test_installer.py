@@ -59,7 +59,7 @@ def test_apply_copies_all_catalog_skills(tmp_path: Path) -> None:
 
     expected_names = [item["name"] for item in load_catalog()["skills"]]
     assert [result.name for result in applied] == expected_names
-    assert len(expected_names) == 13
+    assert len(expected_names) == 14
     for name in expected_names:
         assert (target / name / "SKILL.md").is_file()
 

@@ -22,9 +22,10 @@ description: Use when a user provides a 八字命盘、四柱或排盘截图，�
 2. `mode=initial` 或没有可复用的 `analysis_snapshot` 时，加载 `bazi-base`。
 3. `mode=timing` 或 `mode=calibration` 时，**无论主题是否为 `overall`，先加载 `bazi-evidence`，再加载 `bazi-timing`**。
 4. 其余模式中，主题不是 `overall` 时，加载 `bazi-evidence`。
-5. 主题不是 `overall` 时，最后加载对应主题 Skill。
+5. 主题不是 `overall` 时，加载对应主题 Skill。
+6. 最后始终加载 `bazi-output`，由它统一完成可选回测和面向用户的交付。
 
-固定顺序为：`xuanji-bazi → bazi-base（按需）→ bazi-evidence（按需）→ bazi-timing（按需）→ 主题 Skill（按需）`。
+固定顺序为：`xuanji-bazi → bazi-base（按需）→ bazi-evidence（按需）→ bazi-timing（按需）→ 主题 Skill（按需）→ bazi-output`。
 
 因此，所有应期或校准请求都必须满足：`bazi-evidence` 位于 `bazi-timing` 之前；即使用户只问整体应期（`topic=overall`），也不得跳过证据层。
 
@@ -50,7 +51,7 @@ description: Use when a user provides a 八字命盘、四柱或排盘截图，�
 
 ## 首轮与追问合同
 
-- 用户只要求“整体看看”时，首轮只运行 `bazi-base`：给出基础原局分析、当前大运简评，以及各主题各一行的摘要。
+- 用户只要求“整体看看”时，首轮运行 `bazi-base → bazi-output`：先形成基础原局与当前大运结论，再由交付层组织成文答复。
 - 不在首轮默认加载全部主题 Skill，不把一行摘要扩展成感情、事业、财富等专项分析。
 - 用户明确追问某主题时，只加载该主题及路由所需的共享 Skills。
 - 已有 `analysis_snapshot` 时直接复用，不静默重判日主旺衰、格局、调候和用忌。只有出现新的命盘事实或明确发现计算错误时，才允许修订；修订时列出旧值、新证据、新值及受影响的未决项。
@@ -58,6 +59,8 @@ description: Use when a user provides a 八字命盘、四柱或排盘截图，�
 ## 方法与安全边界
 
 ## 面向普通用户的表达合同
+
+所有面向用户的成文答复都必须读取并遵守 `../bazi-output/SKILL.md`。本路由层只决定推演链，不自行重复输出格式；首次资料核验完成后，是否进行回测、怎样按整体/专题/应期交付，均由交付层统一处理。
 
 采用**传统命理师式表达：先下断语，后释命理**。每个重要判断固定按以下顺序组织：
 

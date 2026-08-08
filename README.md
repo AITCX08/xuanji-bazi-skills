@@ -42,12 +42,15 @@ bazi-evidence      bazi-timing（仅应期/校准）
         └───────┬────────┘
                 ▼
       bazi-relationship / career / wealth / …
-        输出对应主题的通俗结论与命理依据
+                │
+                ▼
+            bazi-output（统一交付）
+    可选盲断回测 → 白话结论 → 必要命理依据 → 下一步重点
 ```
 
 `analysis_snapshot` 是一次原局分析产生的结构化结论合同，供本次对话后续专题复用；它本身不是长期记忆或数据库。若产品需要跨会话延续分析，宿主应用应在取得用户授权后保存、版本化并按需取回该快照。
 
-## 13 个 Skills 的分工
+## 14 个 Skills 的分工
 
 | 层级 | Skill | 职责 |
 |---|---|---|
@@ -61,14 +64,16 @@ bazi-evidence      bazi-timing（仅应期/校准）
 | 家庭 | `bazi-family` | 父母、家族、早年环境与家庭介入。 |
 | 其余专题 | `bazi-children`、`bazi-education`、`bazi-residence`、`bazi-social`、`bazi-health` | 分别处理子女、学业、居住迁移、社交合作和传统体质倾向。 |
 
+| 交付层 | `bazi-output` | 在推演完成后只询问一次是否要回测；按整体、专题或年份模式，先给普通中文结论，再提供必要的命理依据。 |
+
 ## 工作流程与四种提问模式
 
 | 模式 | 用户常见问法 | 自动加载链路 | 输出边界 |
 |---|---|---|---|
-| 首轮原局 | “先看整体命盘。” | `xuanji-bazi → bazi-base` | 建立原局结论和专题总纲，不默认逐年断事。 |
-| 静态专题 | “我的财运模式是什么？” | `xuanji-bazi → bazi-evidence → bazi-wealth` | 基于快照讲本专题的结构、人物与现实条件，不强造年份。 |
-| 年份应期 | “2028 年会不会结婚/换工作？” | `xuanji-bazi → bazi-evidence → bazi-timing → 主题 Skill` | 先锁人物和事件，再把流年置于大运与原局中判定。 |
-| 事实校准 | “我在某年确实换了城市，这说明什么？” | `xuanji-bazi → bazi-evidence → bazi-timing` | 以已知事实验证前提，不倒推篡改原局规则。 |
+| 首轮原局 | “先看整体命盘。” | `xuanji-bazi → bazi-base → bazi-output` | 建立原局结论和专题总纲；资料可用时可选择先做盲断回测，不默认逐年断事。 |
+| 静态专题 | “我的财运模式是什么？” | `xuanji-bazi → bazi-evidence → bazi-wealth → bazi-output` | 基于快照讲本专题的结构、人物与现实条件，不强造年份。 |
+| 年份应期 | “2028 年会不会结婚/换工作？” | `xuanji-bazi → bazi-evidence → bazi-timing → 主题 Skill → bazi-output` | 先锁人物和事件，再把流年置于大运与原局中判定。 |
+| 事实校准 | “我在某年确实换了城市，这说明什么？” | `xuanji-bazi → bazi-evidence → bazi-timing → bazi-output` | 以已知事实验证前提，不倒推篡改原局规则。 |
 
 应期问题始终先过 `bazi-evidence`：没有人物双锁、没有现实前提或没有足够事件证据时，不能把合冲直接写成分手、结婚、离职、破财等既成事实。
 

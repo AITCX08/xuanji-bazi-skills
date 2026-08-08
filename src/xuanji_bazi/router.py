@@ -33,4 +33,5 @@ def resolve_route(topic: str, mode: str, has_snapshot: bool) -> list[str]:
         modules.append("bazi-timing")
     if topic != "overall":
         modules.append(TOPIC_SKILLS[topic])
+    modules.append("bazi-output")
     return modules
