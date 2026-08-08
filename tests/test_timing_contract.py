@@ -58,6 +58,10 @@ def test_event_chain_preserves_chronology_state_machines_and_existing_state_gate
         "居住迁移事件链",
         "项目与合作事件链",
         "身体事件链的限制",
+        "正缘流年自动流月细分",
+        "节气月",
+        "仅输出首次发生阶段跃迁的2—4个月份",
+        "用户不必另行追问流月",
     ):
         assert state_machine in text
 
@@ -104,7 +108,6 @@ def test_strong_years_preserves_transition_filter_one_main_event_and_annual_fiel
         "延续性",
         "同期副应",
         "条件性次应",
-        "置信度",
         "证伪标准",
         "相邻年比较",
     ):

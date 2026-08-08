@@ -7,6 +7,67 @@ def read(skill_name: str) -> str:
     return (SKILL_ROOT / skill_name / "SKILL.md").read_text(encoding="utf-8")
 
 
+def read_relationship_reference(filename: str) -> str:
+    return (SKILL_ROOT / "bazi-relationship" / "references" / filename).read_text(
+        encoding="utf-8"
+    )
+
+
+def test_base_rules_have_auditable_classical_source_map() -> None:
+    base_text = read("bazi-base")
+    reference = (
+        SKILL_ROOT / "bazi-base" / "references" / "classical-source-map.md"
+    ).read_text(encoding="utf-8")
+
+    assert "references/classical-source-map.md" in base_text
+    for marker in (
+        "基础规则的古籍脉络与版本来源",
+        "《子平真诠评注》",
+        "沈孝瞻",
+        "《滴天髓阐微》",
+        "任铁樵",
+        "《三命通会》",
+        "万民英",
+        "《穷通宝鉴》",
+        "版本与作者归属存在争议",
+        "规则映射表",
+        "月令、格局与用神",
+        "日主旺衰",
+        "调候与病药",
+        "合冲刑害与合化",
+        "工程化约束，不是古籍原文",
+        "Chinese Text Project",
+    ):
+        assert marker in reference
+
+
+def test_project_master_prompt_forbids_confidence_output() -> None:
+    prompt = (
+        Path(__file__).resolve().parents[2]
+        / "rules"
+        / "八字个人深度分析提示词.md"
+    ).read_text(encoding="utf-8")
+
+    assert "置信" not in prompt
+    assert "confidence" not in prompt.lower()
+    assert "百分比" not in prompt
+    assert "证据边界" in prompt
+    assert "待补资料" in prompt
+    assert "证伪标准" in prompt
+    for marker in (
+        "基础规则的古籍脉络与版本标注",
+        "《子平真诠评注》",
+        "清沈孝瞻原著",
+        "《滴天髓阐微》",
+        "通行任铁樵",
+        "《三命通会》",
+        "明万民英",
+        "《穷通宝鉴》",
+        "版本与作者归属存在争议",
+    ):
+        assert marker in prompt
+
+
 def test_primary_topics_require_evidence_and_only_route_timing_questions_to_timing() -> None:
     for skill_name in ("bazi-relationship", "bazi-career", "bazi-wealth"):
         text = read(skill_name)
@@ -53,6 +114,34 @@ def test_relationship_preserves_gender_stars_layers_and_existing_relationship_ga
     assert "夫妻宫受冲" in text
     assert "桃花或害单独出现，不得推断出轨、背叛或第三者" in text
     assert "只有配偶星显，不得断确定关系" in text
+
+
+def test_relationship_has_complete_gendered_positive_fate_rule() -> None:
+    text = read("bazi-relationship")
+    rule = read_relationship_reference("positive-fate.md")
+
+    assert "references/positive-fate.md" in text
+    for marker in (
+        "男女正缘裁决规则",
+        "女命以正官为正式伴侣星",
+        "男命以正财为正式伴侣星",
+        "配偶星锁定",
+        "夫妻宫锁定",
+        "方向稳定",
+        "现实状态门槛",
+        "正缘对象进入认识或接触窗口",
+        "关系进入定名阶段",
+        "不得断为新的正缘出现",
+        "上级、制度或工作压力",
+        "收入、客户、项目或资金事项",
+        "正官与七杀并见",
+        "正财与偏财并见",
+        "不得凭五行、生肖或单一神煞虚构外貌、职业、地区或年龄",
+        "指定流年通过正缘四道门槛时",
+        "自动进入流月细分",
+        "用户不必另行追问流月",
+    ):
+        assert marker in rule
 
 
 def test_relationship_reversal_actions_require_mutually_exclusive_evidence_paths() -> None:
@@ -126,3 +215,33 @@ def test_wealth_preserves_money_flow_person_arbitration_and_financial_safety() -
     assert "没有既存资金、合同、借款或应收链" in text
     assert "不得保证投资收益" in text
     assert "不得给出具体买卖指令" in text
+
+
+def test_channel_rules_separate_pattern_structure_and_timing() -> None:
+    base = read("bazi-base")
+    wealth = read("bazi-wealth")
+    timing = read("bazi-timing")
+
+    for marker in (
+        "格局不是十神通路",
+        "只有关系",
+        "可用通路",
+        "局部成立",
+        "原局完整成立",
+        "不得把前两档写成已成格",
+        "十神通路底稿",
+        "月令格局候选 → 透藏、清杂、成败与救应 → 日主能否承载 → 调候病药与用忌 → 十神通路",
+    ):
+        assert marker in base
+
+    for marker in (
+        "起点星",
+        "承接星",
+        "制实",
+        "截断",
+        "财星显现不等于财路兑现",
+    ):
+        assert marker in wealth
+
+    assert "原局通路潜力 → 大运补足或截断 → 流年激活" in timing
+    assert "先完成通路激活裁决，再进入事件链" in timing
